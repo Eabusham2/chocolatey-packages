@@ -1,0 +1,85 @@
+name: Update, pack and publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every 6 hours: pick up new app releases.
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: packages
+  cancel-in-progress: false
+
+jobs:
+  packages:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      # Add the API key from https://community.chocolatey.org/account as the
+      # repository secret CHOCO_API_KEY to publish. Without it, this workflow
+      # still updates and packs the packages but publishes nothing.
+      CHOCO_API_KEY: ${{ secrets.CHOCO_API_KEY }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Update packages to the latest app releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/update.py
+
+      - name: Commit updated packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add packages
+          if git diff --cached --quiet; then
+            echo "Packages are current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update packages to the latest app releases"
+          git push
+
+      - name: Pack every package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory out -Force | Out-Null
+          foreach ($nuspec in Get-ChildItem packages -Filter *.nuspec -Recurse) {
+            choco pack $nuspec.FullName --outputdirectory out --no-progress
+            if ($LASTEXITCODE -ne 0) { throw "choco pack failed for $($nuspec.Name)" }
+          }
+
+      - name: Keep the packages as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nupkgs
+          path: out/*.nupkg
+          if-no-files-found: error
+
+      - name: Publish to the Chocolatey Community Repository
+        if: env.CHOCO_API_KEY != ''
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $failed = 0
+          foreach ($pkg in Get-ChildItem out -Filter *.nupkg) {
+            $output = choco push $pkg.FullName --source https://push.chocolatey.org/ --api-key $env:CHOCO_API_KEY --no-progress 2>&1 | Out-String
+            if ($LASTEXITCODE -eq 0) {
+              Write-Host "Pushed $($pkg.Name)"
+            } elseif ($output -match '409|already exists|Conflict') {
+              Write-Host "$($pkg.Name) is already on Chocolatey; skipped."
+            } else {
+              Write-Host $output
+              Write-Host "::error::Pushing $($pkg.Name) failed."
+              $failed++
+            }
+          }
+          if ($failed) { exit 1 }

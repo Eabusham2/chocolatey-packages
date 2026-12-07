@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>maxpriogames</id>
+    <version>1.0.3</version>
+    <packageSourceUrl>https://github.com/Eabusham2/chocolatey-packages/tree/main/packages/maxpriogames</packageSourceUrl>
+    <owners>Eabusham2</owners>
+    <title>MaxPrioGames</title>
+    <authors>Eabusham2</authors>
+    <projectUrl>https://github.com/Eabusham2/MaxPrioGames</projectUrl>
+    <licenseUrl>https://github.com/Eabusham2/MaxPrioGames/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/Eabusham2/MaxPrioGames</projectSourceUrl>
+    <docsUrl>https://github.com/Eabusham2/MaxPrioGames#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/Eabusham2/MaxPrioGames/issues</bugTrackerUrl>
+    <tags>maxpriogames gaming process-priority realtime-priority cpu-affinity game-detection system-tray win32 windows admin</tags>
+    <summary>Tray app that gives recognized games Realtime priority and full CPU affinity.</summary>
+    <description>MaxPrioGames is a small, silent Windows tray app that automatically applies Realtime process priority and the widest supported CPU affinity to recognized games, known game services and programs you select. It includes a reviewed catalog of 110 games and 10 game-service families plus installed-game discovery, and restores the previous priority and affinity when a program is removed or the app exits. Native C++17 on Win32: one executable, no web UI, runtime, driver, service, account or network traffic.
+
+The download is unsigned, so Windows may show an unknown-publisher prompt the first time it runs. Settings are stored in %LOCALAPPDATA%\MaxPrioGames.</description>
+    <releaseNotes>https://github.com/Eabusham2/MaxPrioGames/releases/tag/v1.0.3</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

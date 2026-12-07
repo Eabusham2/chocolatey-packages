@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>priomode</id>
+    <version>1.0.7</version>
+    <packageSourceUrl>https://github.com/Eabusham2/chocolatey-packages/tree/main/packages/priomode</packageSourceUrl>
+    <owners>Eabusham2</owners>
+    <title>PrioMode</title>
+    <authors>Eabusham2</authors>
+    <projectUrl>https://github.com/Eabusham2/PrioMode</projectUrl>
+    <licenseUrl>https://github.com/Eabusham2/PrioMode/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/Eabusham2/PrioMode</projectSourceUrl>
+    <docsUrl>https://github.com/Eabusham2/PrioMode#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/Eabusham2/PrioMode/issues</bugTrackerUrl>
+    <tags>priomode game-mode gaming process-priority cpu-affinity optimizer system-tray win32 windows admin</tags>
+    <summary>Game mode, Realtime priority for games and saved per-program priorities in one native Windows tray app.</summary>
+    <description>PrioMode is one small native Windows app that does what GameMode, MaxPrioGames and Task Priority Memory did separately: a game mode switch that keeps closing background programs while it is on, Realtime priority and full CPU affinity for recognized games, and saved priority and affinity rules that are re-applied whenever a program starts. Native C and C++ on Win32, one tray icon, no runtime, service or driver. It asks for administrator rights so it can close programs and set priorities.
+
+The download is unsigned, so Windows may show an unknown-publisher prompt the first time it runs. Settings are stored in %LOCALAPPDATA%\PrioMode.</description>
+    <releaseNotes>https://github.com/Eabusham2/PrioMode/releases/tag/v1.0.7</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
