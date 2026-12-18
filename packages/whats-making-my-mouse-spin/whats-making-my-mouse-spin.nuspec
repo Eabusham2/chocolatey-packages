@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>whats-making-my-mouse-spin</id>
+    <version>1.1.0</version>
+    <packageSourceUrl>https://github.com/Eabusham2/chocolatey-packages/tree/main/packages/whats-making-my-mouse-spin</packageSourceUrl>
+    <owners>Eabusham2</owners>
+    <title>What's Making My Mouse Spin</title>
+    <authors>Eabusham2</authors>
+    <projectUrl>https://github.com/Eabusham2/whats-making-my-mouse-spin</projectUrl>
+    <licenseUrl>https://github.com/Eabusham2/whats-making-my-mouse-spin/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/Eabusham2/whats-making-my-mouse-spin</projectSourceUrl>
+    <docsUrl>https://github.com/Eabusham2/whats-making-my-mouse-spin#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/Eabusham2/whats-making-my-mouse-spin/issues</bugTrackerUrl>
+    <tags>whats-making-my-mouse-spin mouse-cursor busy-cursor troubleshooting process-monitor diagnostics performance windows</tags>
+    <summary>Finds out which process is making your Windows mouse cursor spin, and why.</summary>
+    <description>What's Making My Mouse Spin watches for the two Windows busy cursors, the full spinning ring and the arrow with a small spinner, and reports which process caused each one, which kind of spin it was and whether the window is hung. It opens a small live window that can stay on top, hide in the tray, pop up when a spin starts and log every spin to a CSV file. It also has terminal modes: mouse_spin --cli for a snapshot and mouse_spin --watch for a live log with a summary.
+
+The download is unsigned, so Windows may show an unknown-publisher prompt the first time it runs. Run it as administrator to see the names of elevated processes.</description>
+    <releaseNotes>https://github.com/Eabusham2/whats-making-my-mouse-spin/releases/tag/v1.1.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>task-prio-memory</id>
+    <version>1.1.0</version>
+    <packageSourceUrl>https://github.com/Eabusham2/chocolatey-packages/tree/main/packages/task-prio-memory</packageSourceUrl>
+    <owners>Eabusham2</owners>
+    <title>Task Priority Memory</title>
+    <authors>Eabusham2</authors>
+    <projectUrl>https://github.com/Eabusham2/task-prio-memory</projectUrl>
+    <licenseUrl>https://github.com/Eabusham2/task-prio-memory/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/Eabusham2/task-prio-memory</projectSourceUrl>
+    <docsUrl>https://github.com/Eabusham2/task-prio-memory#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/Eabusham2/task-prio-memory/issues</bugTrackerUrl>
+    <tags>task-prio-memory process-priority cpu-affinity task-manager performance system-tray dotnet-framework windows</tags>
+    <summary>Remembers each program's CPU priority and affinity and re-applies them every time it starts.</summary>
+    <description>Task Priority Memory is a small Windows tray utility that sets a program's CPU priority and CPU affinity and remembers them. Whenever that program starts again, it detects it and re-applies the saved settings. It has a Processes tab to pick a running program and a Saved Preferences tab to view, toggle or remove remembered programs. One timer checks the process list every few seconds, so it idles at about 0% CPU. It runs on the .NET Framework built into Windows and can start with Windows without a UAC prompt.
+
+The download is unsigned, so Windows may show an unknown-publisher prompt the first time it runs. Settings are stored in %AppData%\TaskPrioMemory.</description>
+    <releaseNotes>https://github.com/Eabusham2/task-prio-memory/releases/tag/v1.1.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

@@ -13,9 +13,9 @@
     <projectSourceUrl>https://github.com/Eabusham2/New-File-spy</projectSourceUrl>
     <docsUrl>https://github.com/Eabusham2/New-File-spy#readme</docsUrl>
     <bugTrackerUrl>https://github.com/Eabusham2/New-File-spy/issues</bugTrackerUrl>
-    <tags>new-file-spy security malware file-monitor autoruns persistence threat-detection virustotal windows</tags>
+    <tags>new-file-spy security file-monitor autoruns persistence threat-detection host-monitoring virustotal windows</tags>
     <summary>A defensive host monitor that alerts when files are dropped, autoruns or security settings change, or a suspicious program runs.</summary>
-    <description>FileSpy watches a Windows PC for the things malware does: new files dropped and then run, new autoruns, changed security settings and suspicious programs. Each alert says why it was raised. It includes a window with a live alert list, a Files tab, quarantine and an optional VirusTotal lookup, plus filespy-cli for the command line, static file triage, process and network heuristics, and JSON, CSV and HTML exports. FileSpy.exe asks for administrator rights so it can see every user's programs; filespy-cli runs with your normal rights.
+    <description>FileSpy watches a Windows PC for suspicious activity: new files dropped and then run, new autoruns, changed security settings and suspicious programs. Each alert says why it was raised. It includes a window with a live alert list, a Files tab, quarantine and an optional VirusTotal lookup, plus filespy-cli for the command line, static file triage, process and network heuristics, and JSON, CSV and HTML exports. FileSpy.exe asks for administrator rights so it can see every user's programs; filespy-cli runs with your normal rights.
 
 The download is unsigned, so Windows may show an unknown-publisher prompt the first time it runs. Alerts and settings are stored locally in your user profile.</description>
     <releaseNotes>https://github.com/Eabusham2/New-File-spy/releases/tag/v0.1.1</releaseNotes>

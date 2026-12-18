@@ -11,10 +11,12 @@
 | `cmd-spy` | `choco install cmd-spy` | [CMD-spy](https://github.com/Eabusham2/CMD-spy): logs every command prompt and PowerShell window that opens, even for a millisecond, and finds out why |
 | `mangum-si` | `choco install mangum-si` | [Mangum SI](https://github.com/Eabusham2/Mangum-SI): a desktop workspace for your own SI that keeps one conversation and learns with you |
 | `new-file-spy` | `choco install new-file-spy` | [FileSpy](https://github.com/Eabusham2/New-File-spy): alerts when files are dropped, autoruns or security settings change, or a suspicious program runs |
+| `task-prio-memory` | `choco install task-prio-memory` | [Task Priority Memory](https://github.com/Eabusham2/task-prio-memory): remembers each program's CPU priority and affinity and re-applies them every time it starts |
+| `whats-making-my-mouse-spin` | `choco install whats-making-my-mouse-spin` | [What's Making My Mouse Spin](https://github.com/Eabusham2/whats-making-my-mouse-spin): finds out which process is making your mouse cursor spin, and why |
 
 All packages are x64 only and need Windows 10 1809 or later. They download the official release files from GitHub and check them against their SHA256 hashes; nothing is bundled here.
 
-- **PrioMode** and **GameMode** are single portable executables. The package downloads the program and adds a Start menu shortcut and a command (`priomode`, `gamemode`).
+- **PrioMode**, **GameMode**, **Task Priority Memory** and **What's Making My Mouse Spin** are single portable executables. The package downloads the program and adds a Start menu shortcut and a command (`priomode`, `gamemode`, `taskpriomemory`, `mouse_spin`).
 - **CMD-spy** and **FileSpy** are portable ZIPs. The package unpacks them and adds a Start menu shortcut and commands (`cmdspy`; `filespy` for the window and `filespy-cli` for the command line).
 - **DriveTempMon** and **MaxPrioGames** run their silent Inno Setup installers, which install to Program Files and register startup.
 - **Mangum SI** runs its installer silently for all users. Mangum SI is free for noncommercial use under the PolyForm Noncommercial License 1.0.0.

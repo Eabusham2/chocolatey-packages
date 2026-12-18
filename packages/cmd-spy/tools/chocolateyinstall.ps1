@@ -13,7 +13,7 @@ Install-ChocolateyZipPackage @packageArgs
 # Only the app's own programs get commands; helper executables in the archive do not.
 $keep = @('CmdSpy.exe')
 Get-ChildItem -Path $toolsDir -Filter *.exe -Recurse |
-  Where-Object { $keep -notcontains $_.Name -or $_.DirectoryName -ne $toolsDir } |
+  Where-Object { $keep -notcontains $_.FullName.Substring($toolsDir.Length).TrimStart('\') } |
   ForEach-Object { New-Item -Path "$($_.FullName).ignore" -ItemType File -Force | Out-Null }
 
 $exe = Join-Path $toolsDir 'CmdSpy.exe'

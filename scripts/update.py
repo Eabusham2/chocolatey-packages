@@ -27,6 +27,8 @@ PACKAGES = {
     "cmd-spy": {"repo": "Eabusham2/CMD-spy", "asset": "CmdSpy-{version}-win-x64.zip"},
     "mangum-si": {"repo": "Eabusham2/Mangum-SI", "asset": "Mangum.SI-{version}-Windows-x64.exe"},
     "new-file-spy": {"repo": "Eabusham2/New-File-spy", "asset": "FileSpy-{version}-windows-x64.zip"},
+    "task-prio-memory": {"repo": "Eabusham2/task-prio-memory", "asset": "TaskPrioMemory.exe"},
+    "whats-making-my-mouse-spin": {"repo": "Eabusham2/whats-making-my-mouse-spin", "asset": "mouse_spin.exe"},
 }
 
 
