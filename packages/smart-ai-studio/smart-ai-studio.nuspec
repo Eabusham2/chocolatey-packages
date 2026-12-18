@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>smart-ai-studio</id>
+    <version>2.3.0</version>
+    <packageSourceUrl>https://github.com/Eabusham2/chocolatey-packages/tree/main/packages/smart-ai-studio</packageSourceUrl>
+    <owners>Eabusham2</owners>
+    <title>Smart AI Studio</title>
+    <authors>Eabusham2</authors>
+    <projectUrl>https://github.com/Eabusham2/smart-ai-studio</projectUrl>
+    <licenseUrl>https://github.com/Eabusham2/smart-ai-studio/blob/master/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/Eabusham2/smart-ai-studio</projectSourceUrl>
+    <docsUrl>https://github.com/Eabusham2/smart-ai-studio#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/Eabusham2/smart-ai-studio/issues</bugTrackerUrl>
+    <tags>smart-ai-studio local-ai llm ai-chat coding-assistant offline-ai desktop-app windows</tags>
+    <summary>A local AI reasoning and coding studio with streaming chat, a side-by-side canvas and model downloads on demand.</summary>
+    <description>Smart AI Studio is a local AI reasoning and coding desktop app. It streams replies in real time, has a side-by-side canvas and a conversation history sidebar, and downloads models only when you choose them in the app. The Windows build is portable and carries its own Python runtime, so nothing else needs to be installed. Free for personal, non-commercial use; business use needs a commercial license.
+
+The download is unsigned, so Windows may show an unknown-publisher prompt the first time it runs. Downloaded models and your data are kept when the app is updated.</description>
+    <releaseNotes>https://github.com/Eabusham2/smart-ai-studio/releases/tag/v2.3.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

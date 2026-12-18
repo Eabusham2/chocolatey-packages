@@ -13,12 +13,14 @@
 | `new-file-spy` | `choco install new-file-spy` | [FileSpy](https://github.com/Eabusham2/New-File-spy): alerts when files are dropped, autoruns or security settings change, or a suspicious program runs |
 | `task-prio-memory` | `choco install task-prio-memory` | [Task Priority Memory](https://github.com/Eabusham2/task-prio-memory): remembers each program's CPU priority and affinity and re-applies them every time it starts |
 | `whats-making-my-mouse-spin` | `choco install whats-making-my-mouse-spin` | [What's Making My Mouse Spin](https://github.com/Eabusham2/whats-making-my-mouse-spin): finds out which process is making your mouse cursor spin, and why |
+| `smart-ai-studio` | `choco install smart-ai-studio` | [Smart AI Studio](https://github.com/Eabusham2/smart-ai-studio): a local AI reasoning and coding studio with streaming chat, a side-by-side canvas and model downloads on demand |
 
 All packages are x64 only and need Windows 10 1809 or later. They download the official release files from GitHub and check them against their SHA256 hashes; nothing is bundled here.
 
 - **PrioMode**, **GameMode**, **Task Priority Memory** and **What's Making My Mouse Spin** are single portable executables. The package downloads the program and adds a Start menu shortcut and a command (`priomode`, `gamemode`, `taskpriomemory`, `mouse_spin`).
 - **CMD-spy** and **FileSpy** are portable ZIPs. The package unpacks them and adds a Start menu shortcut and commands (`cmdspy`; `filespy` for the window and `filespy-cli` for the command line).
 - **DriveTempMon** and **MaxPrioGames** run their silent Inno Setup installers, which install to Program Files and register startup.
+- **Smart AI Studio** is a large portable app with its own Python runtime. The package unpacks it to the Chocolatey tools folder (`C:\tools\SmartAI` by default) so upgrades unpack over it and keep downloaded models and chats, and adds a Start menu shortcut and a `smartai` command. Uninstalling removes the program files and leaves your data. It is free for personal, non-commercial use.
 - **Mangum SI** runs its installer silently for all users. Mangum SI is free for noncommercial use under the PolyForm Noncommercial License 1.0.0.
 
 The FileSpy package is named `new-file-spy` because `filespy` belongs to a different program on the Chocolatey Community Repository.
