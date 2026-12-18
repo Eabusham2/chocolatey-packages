@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>gamemode</id>
+    <version>3.1.2</version>
+    <packageSourceUrl>https://github.com/Eabusham2/chocolatey-packages/tree/main/packages/gamemode</packageSourceUrl>
+    <owners>Eabusham2</owners>
+    <title>GameMode</title>
+    <authors>Eabusham2</authors>
+    <projectUrl>https://github.com/Eabusham2/game-mode</projectUrl>
+    <licenseUrl>https://github.com/Eabusham2/game-mode/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/Eabusham2/game-mode</projectSourceUrl>
+    <docsUrl>https://github.com/Eabusham2/game-mode#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/Eabusham2/game-mode/issues</bugTrackerUrl>
+    <tags>gamemode game-mode gaming optimizer background-processes services system-tray win32 windows</tags>
+    <summary>One switch that keeps closing background programs, updaters and telemetry while you play.</summary>
+    <description>GameMode is a native Windows app in pure C on the Win32 API: one self-contained .exe with no runtime. Turn it on and it keeps closing background programs, bloatware, updaters and telemetry tasks every few seconds, and can stop non-essential services; turn it off and stopped services start again. It has four modes from gentle to aggressive, presets, a whitelist and a blacklist, a Ctrl+Alt+G hotkey and a tray icon. Nothing is disabled permanently, and startup entries are left alone. It asks for administrator rights so it can close programs and stop services.
+
+The download is unsigned, so Windows may show an unknown-publisher prompt the first time it runs. Settings are stored in %USERPROFILE%\.gamemode\config.ini.</description>
+    <releaseNotes>https://github.com/Eabusham2/game-mode/releases/tag/v3.1.2</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

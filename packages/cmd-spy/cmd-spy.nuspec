@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>cmd-spy</id>
+    <version>1.1.72</version>
+    <packageSourceUrl>https://github.com/Eabusham2/chocolatey-packages/tree/main/packages/cmd-spy</packageSourceUrl>
+    <owners>Eabusham2</owners>
+    <title>CMD-spy</title>
+    <authors>Eabusham2</authors>
+    <projectUrl>https://github.com/Eabusham2/CMD-spy</projectUrl>
+    <licenseUrl>https://github.com/Eabusham2/CMD-spy/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/Eabusham2/CMD-spy</projectSourceUrl>
+    <docsUrl>https://github.com/Eabusham2/CMD-spy#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/Eabusham2/CMD-spy/issues</bugTrackerUrl>
+    <tags>cmd-spy cmd powershell process-monitor security etw mitre-attack forensics system-tray windows</tags>
+    <summary>Logs every command prompt and PowerShell window that opens, even for a millisecond, and finds out why.</summary>
+    <description>CMD-spy records every command prompt, PowerShell, script host and Windows Terminal window that opens, even ones that last a millisecond, with its command line, full launch chain, cause, actions, network connections and time since boot. Each one is then checked: about 40 rules mapped to MITRE ATT&amp;CK, Windows event history, scheduled tasks and file signatures. Real-time ETW and WMI capture, a dashboard, a tray icon and log files. It asks for administrator rights. Its own menus can add a boot service and a logon task; those copy CMD-spy to %ProgramFiles%\CmdSpy and are removed from the same menus. Self-contained .NET 8 build, no .NET install needed.
+
+The download is unsigned, so Windows may show an unknown-publisher prompt the first time it runs. Remove the boot service and logon task from CMD-spy's own Startup and Boot service menus before uninstalling.</description>
+    <releaseNotes>https://github.com/Eabusham2/CMD-spy/releases/tag/v1.1.72</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

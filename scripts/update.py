@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Bump each package to its app's latest GitHub release.
 
-For every package below, read the app's latest release, find the installer
-asset and its hash in the release's SHA256SUMS.txt, then rewrite the
-package's <version>, <releaseNotes>, download URL and checksum. Packages
-that are already current are left untouched.
+For every package below, read the app's latest release, find the download
+asset and its SHA-256 (GitHub's own asset digest, or the release's
+SHA256SUMS.txt for older assets that have none), then rewrite the package's
+<version>, <releaseNotes>, download URL and checksum. Packages that are
+already current are left untouched.
 
 Environment: GITHUB_TOKEN (optional, raises the GitHub API rate limit).
 """
@@ -22,6 +23,10 @@ PACKAGES = {
     "priomode": {"repo": "Eabusham2/PrioMode", "asset": "PrioMode-{version}-windows-x64.exe"},
     "drivetempmon": {"repo": "Eabusham2/DriveTempMon", "asset": "DriveTempMon-{version}-windows-x64-setup.exe"},
     "maxpriogames": {"repo": "Eabusham2/MaxPrioGames", "asset": "MaxPrioGames-{version}-windows-x64-setup.exe"},
+    "gamemode": {"repo": "Eabusham2/game-mode", "asset": "GameMode.exe"},
+    "cmd-spy": {"repo": "Eabusham2/CMD-spy", "asset": "CmdSpy-{version}-win-x64.zip"},
+    "mangum-si": {"repo": "Eabusham2/Mangum-SI", "asset": "Mangum.SI-{version}-Windows-x64.exe"},
+    "new-file-spy": {"repo": "Eabusham2/New-File-spy", "asset": "FileSpy-{version}-windows-x64.zip"},
 }
 
 
@@ -46,7 +51,18 @@ def write(path: pathlib.Path, text: str) -> None:
     path.write_bytes(text.encode("utf-8"))
 
 
-def update(package: str, cfg: dict, release: dict, sums: str) -> bool:
+def asset_sha256(asset: dict, asset_name: str, sums: str | None) -> str | None:
+    digest = asset.get("digest") or ""
+    if re.fullmatch(r"sha256:[0-9a-fA-F]{64}", digest):
+        return digest[7:].lower()
+    if sums:
+        match = re.search(rf"^([0-9a-fA-F]{{64}})\s+\*?{re.escape(asset_name)}\s*$", sums, re.M)
+        if match:
+            return match.group(1).lower()
+    return None
+
+
+def update(package: str, cfg: dict, release: dict, sums: str | None) -> bool:
     folder = ROOT / package
     nuspec_path = folder / f"{package}.nuspec"
     install_path = folder / "tools" / "chocolateyinstall.ps1"
@@ -62,11 +78,10 @@ def update(package: str, cfg: dict, release: dict, sums: str) -> bool:
     if asset is None:
         print(f"{package}: release {release['tag_name']} has no {asset_name}; skipping", file=sys.stderr)
         return False
-    match = re.search(rf"^([0-9a-fA-F]{{64}})\s+\*?{re.escape(asset_name)}\s*$", sums, re.M)
-    if match is None:
-        print(f"{package}: no hash for {asset_name} in SHA256SUMS.txt; skipping", file=sys.stderr)
+    sha256 = asset_sha256(asset, asset_name, sums)
+    if sha256 is None:
+        print(f"{package}: no SHA-256 for {asset_name} (no asset digest or SHA256SUMS.txt entry); skipping", file=sys.stderr)
         return False
-    sha256 = match.group(1).lower()
 
     nuspec = nuspec.replace(f"<version>{current}</version>", f"<version>{version}</version>", 1)
     nuspec = re.sub(r"(<releaseNotes>[^<]*/releases/tag/v)[^<]+(</releaseNotes>)", rf"\g<1>{version}\g<2>", nuspec)
@@ -90,12 +105,20 @@ def main() -> int:
     for package, cfg in PACKAGES.items():
         try:
             release = latest_release(cfg["repo"])
-            sums_url = f"https://github.com/{cfg['repo']}/releases/download/{release['tag_name']}/SHA256SUMS.txt"
-            sums = get(sums_url).decode("utf-8", "replace")
         except Exception as error:  # one failing app shouldn't block the others
             print(f"{package}: {error}", file=sys.stderr)
             continue
-        changed |= update(package, cfg, release, sums)
+        sums = None
+        if not all(re.fullmatch(r"sha256:[0-9a-fA-F]{64}", a.get("digest") or "") for a in release.get("assets", [])):
+            try:
+                sums_url = f"https://github.com/{cfg['repo']}/releases/download/{release['tag_name']}/SHA256SUMS.txt"
+                sums = get(sums_url).decode("utf-8", "replace")
+            except Exception as error:
+                print(f"{package}: no SHA256SUMS.txt ({error})", file=sys.stderr)
+        try:
+            changed |= update(package, cfg, release, sums)
+        except Exception as error:
+            print(f"{package}: {error}", file=sys.stderr)
     print("updated" if changed else "no updates")
     return 0
 

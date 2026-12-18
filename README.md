@@ -7,17 +7,25 @@
 | `priomode` | `choco install priomode` | [PrioMode](https://github.com/Eabusham2/PrioMode): game mode, Realtime priority for games and saved per-program priorities in one tray app |
 | `drivetempmon` | `choco install drivetempmon` | [DriveTempMon](https://github.com/Eabusham2/DriveTempMon): HDD and SSD temperature monitor with alerts |
 | `maxpriogames` | `choco install maxpriogames` | [MaxPrioGames](https://github.com/Eabusham2/MaxPrioGames): Realtime priority and full CPU affinity for recognized games |
+| `gamemode` | `choco install gamemode` | [GameMode](https://github.com/Eabusham2/game-mode): one switch that keeps closing background programs, updaters and telemetry while you play |
+| `cmd-spy` | `choco install cmd-spy` | [CMD-spy](https://github.com/Eabusham2/CMD-spy): logs every command prompt and PowerShell window that opens, even for a millisecond, and finds out why |
+| `mangum-si` | `choco install mangum-si` | [Mangum SI](https://github.com/Eabusham2/Mangum-SI): a desktop workspace for your own SI that keeps one conversation and learns with you |
+| `new-file-spy` | `choco install new-file-spy` | [FileSpy](https://github.com/Eabusham2/New-File-spy): alerts when files are dropped, autoruns or security settings change, or a suspicious program runs |
 
-All three are x64 only and need Windows 10 1809 or later. The packages download the official release files from GitHub and check them against their SHA256 hashes; nothing is bundled here.
+All packages are x64 only and need Windows 10 1809 or later. They download the official release files from GitHub and check them against their SHA256 hashes; nothing is bundled here.
 
-- **PrioMode** is a single portable executable. The package downloads it, adds a Start menu shortcut and a `priomode` command.
+- **PrioMode** and **GameMode** are single portable executables. The package downloads the program and adds a Start menu shortcut and a command (`priomode`, `gamemode`).
+- **CMD-spy** and **FileSpy** are portable ZIPs. The package unpacks them and adds a Start menu shortcut and commands (`cmdspy`; `filespy` for the window and `filespy-cli` for the command line).
 - **DriveTempMon** and **MaxPrioGames** run their silent Inno Setup installers, which install to Program Files and register startup.
+- **Mangum SI** runs its installer silently for all users. Mangum SI is free for noncommercial use under the PolyForm Noncommercial License 1.0.0.
+
+The FileSpy package is named `new-file-spy` because `filespy` belongs to a different program on the Chocolatey Community Repository.
 
 ## How it works
 
 [`packages.yml`](.github/workflows/packages.yml) runs every 6 hours, on every push and on demand:
 
-1. [`scripts/update.py`](scripts/update.py) checks each app's latest GitHub release and, if it is newer, updates the package's version, download URL and checksum from the release's `SHA256SUMS.txt`, then commits the change.
+1. [`scripts/update.py`](scripts/update.py) checks each app's latest GitHub release and, if it is newer, updates the package's version, download URL and checksum (GitHub's SHA-256 digest of the file, or the release's `SHA256SUMS.txt`), then commits the change.
 2. `choco pack` builds every package.
 3. If the repository secret `CHOCO_API_KEY` is set, each package is pushed to the [Chocolatey Community Repository](https://community.chocolatey.org/). Versions that are already there are skipped.
 
