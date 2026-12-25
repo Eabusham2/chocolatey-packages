@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>smart-ai-studio</id>
-    <version>2.3.1</version>
+    <version>2.3.3</version>
     <packageSourceUrl>https://github.com/Eabusham2/chocolatey-packages/tree/main/packages/smart-ai-studio</packageSourceUrl>
     <owners>Eabusham2</owners>
     <title>Smart AI Studio</title>
@@ -18,7 +18,7 @@
     <description>Smart AI Studio is a local AI reasoning and coding desktop app. It streams replies in real time, has a side-by-side canvas and a conversation history sidebar, and downloads models only when you choose them in the app. The Windows build is portable and carries its own Python runtime, so nothing else needs to be installed. Free for personal, non-commercial use; business use needs a commercial license.
 
 The download is unsigned, so Windows may show an unknown-publisher prompt the first time it runs. Downloaded models and your data are kept when the app is updated.</description>
-    <releaseNotes>https://github.com/Eabusham2/smart-ai-studio/releases/tag/v2.3.1</releaseNotes>
+    <releaseNotes>https://github.com/Eabusham2/smart-ai-studio/releases/tag/v2.3.3</releaseNotes>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />
