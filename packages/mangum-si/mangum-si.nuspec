@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>mangum-si</id>
-    <version>3.0.9</version>
+    <version>3.0.10</version>
     <packageSourceUrl>https://github.com/Eabusham2/chocolatey-packages/tree/main/packages/mangum-si</packageSourceUrl>
     <owners>Eabusham2</owners>
     <title>Mangum SI</title>
@@ -18,7 +18,7 @@
     <description>Mangum SI is a desktop app for your own SI: one ongoing conversation, with memory that grows as you use it. Add an SI and Mangum checks the device and sets up memory, storage and processing. Teach it from files, folders and websites, add personal notes under About you, work with images, audio and video, connect MCP tools, and export or import a complete .omni archive. Free for noncommercial use under the PolyForm Noncommercial License 1.0.0; commercial use needs a separate license.
 
 The download is unsigned, so Windows may show an unknown-publisher prompt the first time it runs. App data is kept in your user profile and is not removed on uninstall.</description>
-    <releaseNotes>https://github.com/Eabusham2/Mangum-SI/releases/tag/v3.0.9</releaseNotes>
+    <releaseNotes>https://github.com/Eabusham2/Mangum-SI/releases/tag/v3.0.10</releaseNotes>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />

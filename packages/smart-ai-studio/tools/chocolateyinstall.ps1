@@ -4,8 +4,8 @@ $installDir = Join-Path (Get-ToolsLocation) 'SmartAI'
 $packageArgs = @{
   PackageName    = $env:ChocolateyPackageName
   UnzipLocation  = $installDir
-  Url64bit       = 'https://github.com/Eabusham2/smart-ai-studio/releases/download/v2.3.3/SmartAI-Windows-x86_64-portable.zip'
-  Checksum64     = '1b193a482039e7285cfa2d6efe5363c22f8f86d4488439b17291fdcd9bcb1f1b'
+  Url64bit       = 'https://github.com/Eabusham2/smart-ai-studio/releases/download/v2.3.8/SmartAI-Windows-x86_64-portable.zip'
+  Checksum64     = '72f5f903689813ed9fac92af535a7d77908d08cd33a56ee63be94419a3ee5643'
   ChecksumType64 = 'sha256'
 }
 Install-ChocolateyZipPackage @packageArgs
