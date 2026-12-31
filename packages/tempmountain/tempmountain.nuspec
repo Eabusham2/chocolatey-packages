@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>tempmountain</id>
+    <version>1.0.0</version>
+    <packageSourceUrl>https://github.com/Eabusham2/chocolatey-packages/tree/main/packages/tempmountain</packageSourceUrl>
+    <owners>Eabusham2</owners>
+    <title>TempMountain</title>
+    <authors>Eabusham2</authors>
+    <projectUrl>https://github.com/Eabusham2/TempMountain</projectUrl>
+    <licenseUrl>https://github.com/Eabusham2/TempMountain/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <projectSourceUrl>https://github.com/Eabusham2/TempMountain</projectSourceUrl>
+    <docsUrl>https://github.com/Eabusham2/TempMountain#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/Eabusham2/TempMountain/issues</bugTrackerUrl>
+    <tags>tempmountain cpu temperature-monitor histogram sensors hardware-monitor power wattage windows admin</tags>
+    <summary>Live graph of where your CPU's temperature, watts or any other sensor spends its time.</summary>
+    <description>TempMountain is a small native Windows app that shows which temperatures your CPU actually spends its time at. The line rises wherever the CPU is right now, so over time it draws a mountain of where it is most, with a minimum and maximum line along the bottom. It can graph watts, usage, clock speed, fans and other sensors the same way, each in its own window, and reads the CPU up to 1,000 times a second. Written in C++17 on the Windows API, with no .NET runtime or background service.
+
+CPU temperature and watts need the free PawnIO driver, which the app offers to install the first time. The app asks for administrator rights because the CPU's sensors need them.
+
+The download is unsigned, so Windows may show an unknown-publisher prompt the first time it runs. Settings are stored in %APPDATA%\TempMountain and stay when you uninstall.</description>
+    <releaseNotes>https://github.com/Eabusham2/TempMountain/releases/tag/v1.0.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>

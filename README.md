@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | `priomode` | `choco install priomode` | [PrioMode](https://github.com/Eabusham2/PrioMode): game mode, Realtime priority for games and saved per-program priorities in one tray app |
 | `drivetempmon` | `choco install drivetempmon` | [DriveTempMon](https://github.com/Eabusham2/DriveTempMon): HDD and SSD temperature monitor with alerts |
+| `tempmountain` | `choco install tempmountain` | [TempMountain](https://github.com/Eabusham2/TempMountain): live graph of where your CPU's temperature, watts or any other sensor spends its time |
 | `maxpriogames` | `choco install maxpriogames` | [MaxPrioGames](https://github.com/Eabusham2/MaxPrioGames): Realtime priority and full CPU affinity for recognized games |
 | `gamemode` | `choco install gamemode` | [GameMode](https://github.com/Eabusham2/game-mode): one switch that keeps closing background programs, updaters and telemetry while you play |
 | `cmd-spy` | `choco install cmd-spy` | [CMD-spy](https://github.com/Eabusham2/CMD-spy): logs every command prompt and PowerShell window that opens, even for a millisecond, and finds out why |
@@ -20,6 +21,7 @@ All packages are x64 only and need Windows 10 1809 or later. They download the o
 - **PrioMode**, **GameMode**, **Task Priority Memory** and **What's Making My Mouse Spin** are single portable executables. The package downloads the program and adds a Start menu shortcut and a command (`priomode`, `gamemode`, `taskpriomemory`, `mouse_spin`).
 - **CMD-spy** and **FileSpy** are portable ZIPs. The package unpacks them and adds a Start menu shortcut and commands (`cmdspy`; `filespy` for the window and `filespy-cli` for the command line).
 - **DriveTempMon** and **MaxPrioGames** run their silent Inno Setup installers, which install to Program Files and register startup.
+- **TempMountain** runs its silent Inno Setup installer, which installs to Program Files and adds a Start menu shortcut.
 - **Smart AI Studio** is a large portable app with its own Python runtime. Builds above GitHub's 2 GB file limit are published in parts; the package downloads and checks each part, joins them and checks the result. It unpacks to the Chocolatey tools folder (`C:\tools\SmartAI` by default) so upgrades unpack over it and keep downloaded models and chats, and adds a Start menu shortcut and a `smartai` command. Uninstalling removes the program files and leaves your data. It is free for personal, non-commercial use.
 - **Mangum SI** runs its installer silently for all users. Mangum SI is free for noncommercial use under the PolyForm Noncommercial License 1.0.0.
 

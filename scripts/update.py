@@ -26,6 +26,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent / "packages"
 PACKAGES = {
     "priomode": {"repo": "Eabusham2/PrioMode", "asset": "PrioMode-{version}-windows-x64.exe"},
     "drivetempmon": {"repo": "Eabusham2/DriveTempMon", "asset": "DriveTempMon-{version}-windows-x64-setup.exe"},
+    "tempmountain": {"repo": "Eabusham2/TempMountain", "asset": "TempMountain-{version}-windows-x64-setup.exe"},
     "maxpriogames": {"repo": "Eabusham2/MaxPrioGames", "asset": "MaxPrioGames-{version}-windows-x64-setup.exe"},
     "gamemode": {"repo": "Eabusham2/game-mode", "asset": "GameMode.exe"},
     "cmd-spy": {"repo": "Eabusham2/CMD-spy", "asset": "CmdSpy-{version}-win-x64.zip"},
