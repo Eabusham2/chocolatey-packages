@@ -29,9 +29,7 @@ try {
   } finally {
     $archive.Dispose()
   }
-  if ((Get-FileHash -Path $zip -Algorithm SHA256).Hash -ne $archiveSha256) {
-    throw 'The joined Smart AI Studio archive does not match its published checksum.'
-  }
+  Get-ChecksumValid -File $zip -Checksum $archiveSha256 -ChecksumType 'sha256'
   Get-ChocolateyUnzip -FileFullPath $zip -Destination $installDir -PackageName $env:ChocolateyPackageName | Out-Null
 } finally {
   Remove-Item -Path $work -Recurse -Force -ErrorAction SilentlyContinue
