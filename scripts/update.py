@@ -7,6 +7,10 @@ SHA256SUMS.txt for older assets that have none), then rewrite the package's
 <version>, <releaseNotes>, download URL and checksum. Packages that are
 already current are left untouched.
 
+A package marked "split" may be published as one file or, above GitHub's 2 GB
+limit, as <asset>.part000, .part001, ... described by <asset>.parts.json. Its
+install script joins the parts listed in its RELEASE FILES block.
+
 Environment: GITHUB_TOKEN (optional, raises the GitHub API rate limit).
 """
 from __future__ import annotations
@@ -29,7 +33,7 @@ PACKAGES = {
     "new-file-spy": {"repo": "Eabusham2/New-File-spy", "asset": "FileSpy-{version}-windows-x64.zip"},
     "task-prio-memory": {"repo": "Eabusham2/task-prio-memory", "asset": "TaskPrioMemory.exe"},
     "whats-making-my-mouse-spin": {"repo": "Eabusham2/whats-making-my-mouse-spin", "asset": "mouse_spin.exe"},
-    "smart-ai-studio": {"repo": "Eabusham2/smart-ai-studio", "asset": "SmartAI-Windows-x86_64-portable.zip"},
+    "smart-ai-studio": {"repo": "Eabusham2/smart-ai-studio", "asset": "SmartAI-Windows-x86_64-portable.zip", "split": True},
 }
 
 
@@ -65,6 +69,50 @@ def asset_sha256(asset: dict, asset_name: str, sums: str | None) -> str | None:
     return None
 
 
+def set_version(nuspec: str, current: str, version: str) -> str:
+    nuspec = nuspec.replace(f"<version>{current}</version>", f"<version>{version}</version>", 1)
+    return re.sub(r"(<releaseNotes>[^<]*/releases/tag/v)[^<]+(</releaseNotes>)", rf"\g<1>{version}\g<2>", nuspec)
+
+
+def release_files(release: dict, asset_name: str, sums: str | None) -> tuple[str, list[tuple[str, str]]] | None:
+    """The archive's SHA-256 and the (url, SHA-256) of each file that makes it up."""
+    assets = {a["name"]: a for a in release.get("assets", [])}
+    if asset_name in assets:
+        sha256 = asset_sha256(assets[asset_name], asset_name, sums)
+        return (sha256, [(assets[asset_name]["browser_download_url"], sha256)]) if sha256 else None
+    listing = assets.get(f"{asset_name}.parts.json")
+    if listing is None:
+        return None
+    manifest = json.loads(get(listing["browser_download_url"]))
+    names = [part["name"] for part in manifest["parts"]]
+    published = sorted(n for n in assets if re.fullmatch(re.escape(asset_name) + r"\.part\d+", n))
+    if manifest["archive"] != asset_name or not names or names != published:
+        raise RuntimeError(f"{listing['name']} does not match the published parts")
+    files = []
+    for part in manifest["parts"]:
+        sha256 = part["sha256"].lower()
+        if asset_sha256(assets[part["name"]], part["name"], sums) not in (None, sha256):
+            raise RuntimeError(f"{part['name']} does not match the hash in {listing['name']}")
+        files.append((assets[part["name"]]["browser_download_url"], sha256))
+    archive = manifest["sha256"].lower()
+    for sha256 in [archive] + [f[1] for f in files]:
+        if not re.fullmatch(r"[0-9a-f]{64}", sha256):
+            raise RuntimeError(f"{listing['name']} has a malformed hash")
+    return archive, files
+
+
+def write_release_files(package: str, install: str, archive: str, files: list[tuple[str, str]]) -> str:
+    lines = ["# BEGIN RELEASE FILES", f"$archiveSha256 = '{archive}'", "$parts = @("]
+    lines += [f"  @{{ Url = '{url}'; Sha256 = '{sha256}' }}" for url, sha256 in files]
+    lines += [")", "# END RELEASE FILES"]
+    newline = "\r\n" if "\r\n" in install else "\n"  # Windows checkouts use CRLF
+    pattern = r"# BEGIN RELEASE FILES\r?\n.*?# END RELEASE FILES"
+    install, count = re.subn(pattern, lambda _: newline.join(lines), install, flags=re.S)
+    if count != 1:
+        raise RuntimeError(f"{package}: expected one RELEASE FILES block in chocolateyinstall.ps1")
+    return install
+
+
 def update(package: str, cfg: dict, release: dict, sums: str | None) -> bool:
     folder = ROOT / package
     nuspec_path = folder / f"{package}.nuspec"
@@ -77,6 +125,17 @@ def update(package: str, cfg: dict, release: dict, sums: str | None) -> bool:
         return False
 
     asset_name = cfg["asset"].format(version=version)
+    if cfg.get("split"):
+        found = release_files(release, asset_name, sums)
+        if found is None:
+            print(f"{package}: release {release['tag_name']} has no usable {asset_name}; skipping", file=sys.stderr)
+            return False
+        install = write_release_files(package, read(install_path), *found)
+        write(nuspec_path, set_version(nuspec, current, version))
+        write(install_path, install)
+        print(f"{package}: {current} -> {version} ({len(found[1])} file(s))")
+        return True
+
     asset = next((a for a in release.get("assets", []) if a["name"] == asset_name), None)
     if asset is None:
         print(f"{package}: release {release['tag_name']} has no {asset_name}; skipping", file=sys.stderr)
@@ -86,8 +145,7 @@ def update(package: str, cfg: dict, release: dict, sums: str | None) -> bool:
         print(f"{package}: no SHA-256 for {asset_name} (no asset digest or SHA256SUMS.txt entry); skipping", file=sys.stderr)
         return False
 
-    nuspec = nuspec.replace(f"<version>{current}</version>", f"<version>{version}</version>", 1)
-    nuspec = re.sub(r"(<releaseNotes>[^<]*/releases/tag/v)[^<]+(</releaseNotes>)", rf"\g<1>{version}\g<2>", nuspec)
+    nuspec = set_version(nuspec, current, version)
     install = read(install_path)
     install, urls = re.subn(
         r"https://github\.com/[^'\"]+/releases/download/[^'\"]+",

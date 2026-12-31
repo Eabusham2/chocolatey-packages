@@ -1,0 +1,47 @@
+name: Test install
+
+# Run by hand to install one package from this repository on a clean Windows
+# machine, check its shortcut and files, then uninstall it.
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package folder name
+        required: true
+        default: smart-ai-studio
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Install, check and uninstall
+        shell: pwsh
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:PACKAGE -notmatch '^[a-z0-9-]+$') { throw 'Invalid package name.' }
+          New-Item -ItemType Directory out -Force | Out-Null
+          choco pack "packages/$env:PACKAGE/$env:PACKAGE.nuspec" --outputdirectory out --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'choco pack failed.' }
+          $before = @(Get-ChildItem "$env:ProgramData\Microsoft\Windows\Start Menu\Programs" -Filter *.lnk -Recurse).FullName
+          choco install $env:PACKAGE --source "$PWD\out" --yes --no-progress --execution-timeout 3000
+          if ($LASTEXITCODE -ne 0) { throw 'choco install failed.' }
+          $shell = New-Object -ComObject WScript.Shell
+          $added = @(Get-ChildItem "$env:ProgramData\Microsoft\Windows\Start Menu\Programs" -Filter *.lnk -Recurse | Where-Object { $before -notcontains $_.FullName })
+          foreach ($link in $added) {
+            $target = $shell.CreateShortcut($link.FullName).TargetPath
+            Write-Host "$($link.Name) -> $target"
+            if (-not (Test-Path $target)) { throw "$($link.Name) points to a missing file." }
+          }
+          if (-not $added) { Write-Host '::warning::The package added no Start menu shortcut.' }
+          choco uninstall $env:PACKAGE --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'choco uninstall failed.' }
+          foreach ($link in $added) { if (Test-Path $link.FullName) { throw "$($link.Name) was left behind." } }
