@@ -54,6 +54,10 @@ APPS = {
     "Eabusham2.WhatsMakingMyMouseSpin": "Eabusham2/whats-making-my-mouse-spin",
     "Eabusham2.SmartAIStudio": "Eabusham2/smart-ai-studio",
 }
+# Added to the next version of a manifest that has no privacy policy link yet.
+PRIVACY = {
+    "Eabusham2.SmartAIStudio": "https://github.com/Eabusham2/smart-ai-studio/blob/master/PRIVACY.md",
+}
 
 
 class ApiError(RuntimeError):
@@ -182,7 +186,7 @@ def release_hashes(release: dict) -> dict[str, str]:
     return hashes
 
 
-def update_manifests(files: dict[str, str], old: str, release: dict) -> dict[str, str]:
+def update_manifests(files: dict[str, str], old: str, release: dict, privacy: str | None = None) -> dict[str, str]:
     """The same manifests for the new release. Raises Skip if a download is missing."""
     tag, new = release["tag_name"], release["tag_name"].removeprefix("v")
     hashes = release_hashes(release)
@@ -202,6 +206,10 @@ def update_manifests(files: dict[str, str], old: str, release: dict) -> dict[str
         if count != 1:
             raise RuntimeError(f"{filename}: expected one PackageVersion {old}")
         text = re.sub(r"(?m)^(ReleaseNotesUrl: \S+/releases/tag/)\S+", rf"\g<1>{tag}", text)
+        if privacy and ".locale." in filename and not re.search(r"(?m)^PrivacyUrl:", text):
+            text, count = re.subn(r"(?m)^(PublisherSupportUrl: \S+)(\r?\n)", rf"\g<1>\g<2>PrivacyUrl: {privacy}\g<2>", text)
+            if count != 1:
+                raise RuntimeError(f"{filename}: no PublisherSupportUrl to put the privacy policy after")
         if filename.endswith(".installer.yaml"):
             text = re.sub(r"(?m)^(\s*ReleaseDate: )\S+", rf"\g<1>{release['published_at'][:10]}", text)
             links = len(re.findall(r"(?m)^\s*(?:- )?InstallerUrl:", text))
@@ -307,7 +315,7 @@ def check(github: GitHub, package: str, repo: str, ours: list[dict], others: lis
         previous, files = merged, read_manifests(github, package, merged, UPSTREAM, "master")
     else:
         raise Skip("it has never been submitted; the first version is sent by hand")
-    files = update_manifests(files, previous, release)
+    files = update_manifests(files, previous, release, PRIVACY.get(package))
 
     replacing = ", ".join(f"#{pr['number']} ({pr['version']})" for pr in waiting)
     if dry_run:

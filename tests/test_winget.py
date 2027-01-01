@@ -179,6 +179,17 @@ class WingetTests(unittest.TestCase):
         self.assertIn(f"download/v3.0.10/App-3.0.10-arm64.exe\n  InstallerSha256: {'2' * 64}", installer)
         self.assertNotIn("3.0.8", installer)
 
+    def test_missing_privacy_link_is_added_once(self):
+        link = "https://example.com/app-privacy"
+        files = {"a.locale.en-US.yaml": "PackageVersion: 1.0\nPublisherSupportUrl: https://example.com/issues\nAuthor: me\n"}
+        new = {"tag_name": "v1.1", "published_at": "2027-01-01T00:00:00Z", "assets": []}
+        once = winget.update_manifests(files, "1.0", new, link)["a.locale.en-US.yaml"]
+        self.assertEqual(once, "PackageVersion: 1.1\nPublisherSupportUrl: https://example.com/issues\n"
+                               f"PrivacyUrl: {link}\nAuthor: me\n")
+        again = winget.update_manifests({"a.locale.en-US.yaml": once}, "1.1", {**new, "tag_name": "v1.2"}, link)
+        self.assertEqual(again["a.locale.en-US.yaml"].count("PrivacyUrl:"), 1)
+        self.assertNotIn("PrivacyUrl", winget.update_manifests(files, "1.0", new)["a.locale.en-US.yaml"])
+
     def test_every_older_pull_request_is_replaced(self):
         github = FakeGitHub(release("3.0.10"))
         github.add_pull(50, "3.0.8")
