@@ -37,6 +37,17 @@ The FileSpy package is named `new-file-spy` because `filespy` belongs to a diffe
 
 New packages and new versions go through Chocolatey's automated checks and human moderation before they show up for everyone.
 
+## winget
+
+[`winget.yml`](.github/workflows/winget.yml) keeps the same apps current on winget. Once a day, and on demand, [`scripts/winget.py`](scripts/winget.py) compares each app's latest release with [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs) and opens a pull request for anything newer.
+
+- **One pull request per app.** If an older version is still waiting, that pull request is closed and a new one replaces it, keeping the manifest changes made in the old one. If the new one can't be opened, the old one is reopened.
+- **Approved versions are left to merge.** The newer version follows on the next run.
+- **Closed versions stay closed.** A version whose pull request was closed without merging is sent again only with the `resubmit` option.
+- **Single files only.** A release published in parts is skipped, because winget can't join them.
+
+It needs the repository secret `WINGET_TOKEN`: a classic GitHub token with the `public_repo` scope. Without it, runs only report what they would submit. A new app's first version is submitted by hand, then added to `APPS` in the script.
+
 ## License
 
 [MIT](LICENSE). Each app has its own license in its repository.

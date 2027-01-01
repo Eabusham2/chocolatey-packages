@@ -1,0 +1,62 @@
+name: Submit to winget
+
+# Once a day, opens a pull request at microsoft/winget-pkgs for every app with a
+# newer release. An open pull request for an older version is closed and replaced,
+# so each app has one at most. Needs the secret WINGET_TOKEN; without it, and on
+# pushes, the run only reports what it would do.
+on:
+  schedule:
+    - cron: "23 18 * * *"
+  push:
+    branches: [main]
+    paths:
+      - scripts/winget.py
+      - tests/test_winget.py
+      - .github/workflows/winget.yml
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "One winget package, such as Eabusham2.MangumSI (empty: all)"
+        default: ""
+      dry_run:
+        description: Only report what would be submitted
+        type: boolean
+        default: false
+      resubmit:
+        description: Send a version again even if its pull request was closed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: winget
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Test
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Submit new versions
+        env:
+          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PACKAGE: ${{ inputs.package }}
+          DRY_RUN: ${{ github.event_name == 'push' || inputs.dry_run }}
+          RESUBMIT: ${{ inputs.resubmit }}
+        run: |
+          args=()
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          [ "$RESUBMIT" = "true" ] && args+=(--resubmit)
+          [ -n "$PACKAGE" ] && args+=("$PACKAGE")
+          set -o pipefail
+          python3 scripts/winget.py "${args[@]}" | tee "$RUNNER_TEMP/report.txt"
+          { echo '### winget'; sed 's/^/- /' "$RUNNER_TEMP/report.txt"; } >> "$GITHUB_STEP_SUMMARY"
