@@ -4,10 +4,9 @@ $installDir = Join-Path (Get-ToolsLocation) 'SmartAI'
 # GitHub limits a release file to 2 GB, so larger builds are published in parts.
 # scripts/update.py rewrites this block for each release.
 # BEGIN RELEASE FILES
-$archiveSha256 = '31b3e85564ca6904dd5e8a1da4a3ad6d1d4878c7fdcb0e9689e1d82983ea5232'
+$archiveSha256 = '309060b9246347ee464025e349cb03ea27bc6315898692fda91e6d7b4d8f4a03'
 $parts = @(
-  @{ Url = 'https://github.com/Eabusham2/smart-ai-studio/releases/download/v2.3.19/SmartAI-Windows-x86_64-portable.zip.part000'; Sha256 = '6ca095e161daa9a07a4fc8dd13d812f9053436a4030f089e3be61fdbd5fd117e' }
-  @{ Url = 'https://github.com/Eabusham2/smart-ai-studio/releases/download/v2.3.19/SmartAI-Windows-x86_64-portable.zip.part001'; Sha256 = '80334410302f6da6bd6d8d1fad36f2747ebeb6c35eb653762f32558dba652e09' }
+  @{ Url = 'https://github.com/Eabusham2/smart-ai-studio/releases/download/v2.3.20/SmartAI-Windows-x86_64-portable.zip'; Sha256 = '309060b9246347ee464025e349cb03ea27bc6315898692fda91e6d7b4d8f4a03' }
 )
 # END RELEASE FILES
 
